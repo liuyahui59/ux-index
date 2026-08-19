@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="为产品设计师整理的 UI/UX 资源导航，覆盖灵感、研究、设计系统、工具、学习与无障碍。"
+    />
+    <title>UX Index - 设计资源导航</title>
+    <link rel="preconnect" href="https://www.google.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <a class="brand" href="#top" aria-label="UX Index 首页">
+          <span class="brand-mark"><img src="./logo-handshake.png" alt="" /></span>
+          <span>INDEX</span>
+        </a>
+
+        <nav class="category-nav" id="categoryNav" aria-label="资源分类"></nav>
+
+        <div class="sidebar-foot">
+          <p><span id="resourceCount">0</span> 个精选资源</p>
+          <p>持续为设计工作流减噪。</p>
+        </div>
+      </aside>
+
+      <main id="top">
+        <header class="topbar">
+          <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.2-3.2"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              autocomplete="off"
+              placeholder="搜索网站、用途或关键词"
+            />
+          </label>
+          <button class="icon-button" id="favoriteToggle" type="button" aria-pressed="false" title="仅看收藏">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path>
+            </svg>
+            <span class="sr-only">仅看收藏</span>
+          </button>
+        </header>
+
+        <section class="intro" aria-labelledby="pageTitle">
+          <div>
+            <p class="eyebrow">DESIGNER'S DIRECTORY / 2026</p>
+            <h1 id="pageTitle">把好资源，<br />放在手边。</h1>
+          </div>
+          <p class="intro-copy">
+            从灵感捕捉到用户研究，再到交付与规范。这里优先收录成熟、专业且值得反复打开的设计资源，让数量和质量都服务于工作流。
+          </p>
+        </section>
+
+        <section class="directory" aria-labelledby="directoryTitle">
+          <div class="section-heading directory-heading">
+            <div>
+              <h2 id="directoryTitle">全部资源</h2>
+              <p id="resultSummary" aria-live="polite"></p>
+            </div>
+            <button class="sort-button" id="sortButton" type="button" title="切换排序">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 7h12M4 7h.01M8 12h9M4 12h.01M8 17h6M4 17h.01"></path>
+              </svg>
+              <span id="sortLabel">精选优先</span>
+            </button>
+          </div>
+          <div class="resource-grid" id="resourceGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <span>NO MATCH</span>
+            <h3>没有找到相关资源</h3>
+            <button type="button" id="clearFilters">清除筛选</button>
+          </div>
+        </section>
+
+        <footer>
+          <span>UX INDEX</span>
+          <p>为认真对待体验的人整理。</p>
+          <a href="#top">回到顶部 ↑</a>
+        </footer>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
